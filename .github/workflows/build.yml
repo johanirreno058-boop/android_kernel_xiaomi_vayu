@@ -31,9 +31,7 @@ jobs:
       - name: Compile Kernel
         run: |
           export PATH="$HOME/tc/clang/bin:$PATH"
-          export ARCH=arm64
-          export SUBARCH=arm64
-          make O=out ARCH=arm64 vayu_defconfig
+          make O=out ARCH=arm64 CC=clang LLVM=1 vayu_defconfig
           make -j$(nproc --all) O=out ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu- CROSS_COMPILE_ARM32=arm-linux-gnueabi-
 
       - name: Package AnyKernel3
